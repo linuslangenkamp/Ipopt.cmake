@@ -5,11 +5,13 @@ cmake_minimum_required (VERSION 3.10)
 
 project (MUMPS C CXX Fortran)
 
+include(GNUInstallDirs)
+
 set(MUMPS_LAPACK_LIB_PATH "None" CACHE PATH "The Lapack library library Path")
 
 message(STATUS "Building MUMPS with METIS: ${MUMPS_USE_METIS}")
 
-set(INCLUDEDIR ${CMAKE_CURRENT_BINARY_DIR}/MUMPS/include)
+set(INCLUDEDIR ${CMAKE_INSTALL_INCLUDEDIR}/mumps)
 
 #------------------------------------------------------------
 # Detect 64 bits
