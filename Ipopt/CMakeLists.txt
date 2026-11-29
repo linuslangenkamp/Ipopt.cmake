@@ -256,6 +256,24 @@ else ()
     add_library(ipopt STATIC ${IPOPT_SRC_LIST})
 endif ()
 
+if (IPOPT_BUILD_SIPOPT)
+    target_sources(ipopt PRIVATE
+        ${Ipopt_DIR}/contrib/sIPOPT/src/SensAlgorithm.cpp
+        ${Ipopt_DIR}/contrib/sIPOPT/src/SensRegOp.cpp
+        ${Ipopt_DIR}/contrib/sIPOPT/src/SensDenseGenSchurDriver.cpp
+        ${Ipopt_DIR}/contrib/sIPOPT/src/SensIndexPCalculator.cpp
+        ${Ipopt_DIR}/contrib/sIPOPT/src/SensIndexSchurData.cpp
+        ${Ipopt_DIR}/contrib/sIPOPT/src/SensMetadataMeasurement.cpp
+        ${Ipopt_DIR}/contrib/sIPOPT/src/SensApplication.cpp
+        ${Ipopt_DIR}/contrib/sIPOPT/src/SensUtils.cpp
+        ${Ipopt_DIR}/contrib/sIPOPT/src/SensReducedHessianCalculator.cpp
+        ${Ipopt_DIR}/contrib/sIPOPT/src/SensBuilder.cpp
+        ${Ipopt_DIR}/contrib/sIPOPT/src/SensSimpleBacksolver.cpp
+        ${Ipopt_DIR}/contrib/sIPOPT/src/SensStdStepCalc.cpp)
+    target_compile_definitions(ipopt PRIVATE SIPOPTLIB_BUILD)
+    target_include_directories(ipopt PUBLIC ${Ipopt_DIR}/contrib/sIPOPT/src)
+endif ()
+
 target_link_libraries(ipopt PRIVATE std_global_flags)
 
 set_target_properties(ipopt PROPERTIES OUTPUT_NAME "ipopt")
